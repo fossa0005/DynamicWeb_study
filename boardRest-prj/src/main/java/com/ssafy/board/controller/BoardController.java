@@ -1,5 +1,7 @@
-package com.ssafy.controller;
+package com.ssafy.board.controller;
 
+import java.net.URI;
+import java.net.URL;
 import java.sql.SQLException;
 import java.util.List;
 
@@ -8,6 +10,7 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -15,8 +18,12 @@ import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.ResponseBody;
 import org.springframework.web.bind.annotation.RestController;
 
-import com.ssafy.model.Board;
-import com.ssafy.service.BoardService;
+import com.ssafy.board.service.BoardService;
+
+import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpSession;
+
+import com.ssafy.board.model.Board;
 
 
 
@@ -30,7 +37,7 @@ public class BoardController {
 	}
 	
 	@GetMapping("/")
-	@ResponseBody //화면x, jackson이 자바객체를 json형식으로 데이터만 반환하는 어노테이션(REST 방식)
+	@ResponseBody //화면x, jackson이 자바객체를 json형식으로 데이터만 반환하는 어노테이션(RESTful)
 	public ResponseEntity<List<Board>> list(@RequestParam(defaultValue = "") String keyword) throws SQLException { 
 		List<Board> boards = service.getBoardList(keyword);
 		return ResponseEntity.status(HttpStatus.OK).body(boards); //비축약형
@@ -48,7 +55,7 @@ public class BoardController {
 	//restApi는 자원중심 url로, url 같아도 메서드 다를 수 있음
 	//requsetBody : 요청으로 들어온 json을 자바객체로 받음
 	@PutMapping("/{no}")
-	public ResponseEntity<Board> update(@PathVariable int no, @RequestBody Board board) throws SQLException {
+	public ResponseEntity<Void> update(@PathVariable int no, @RequestBody Board board) throws SQLException {
 		if (! service.updateBoard(no, board)) {
 			return ResponseEntity.internalServerError().build();
 		}
@@ -56,12 +63,24 @@ public class BoardController {
 	}
 	
 	@DeleteMapping("/{no}")
-	public ResponseEntity<String> delete(@PathVariable int no) throws SQLException {
+	public ResponseEntity<Void> delete(@PathVariable int no) throws SQLException {
 		if(! service.deleteBoard(no)) {
 			return ResponseEntity.internalServerError().build();
 		}
 		
-		return ResponseEntity.ok().build();
-		
+		return ResponseEntity.noContent().build();	
 	}
+	
+	//session을 따로 꺼내지 않고 패러미터로 받을 수 있음
+	
+	@PostMapping("/")
+	public ResponseEntity<Void> write(@RequestBody Board board, HttpSession session) throws SQLException {
+		Member loginMember = (Member) session.getAttribute("loginMember");
+		int generatedKey = service.writeBoard(board, loginMember.getMemberId());
+		//URI: 자원을 식별하는 문자열(넓은의미)
+		URI uri = uri.create("/boards/" + generatedKey);
+		return  ResponseEntity.created(uri).build();
+	}
+	
+}
 

@@ -1,11 +1,8 @@
-package com.ssafy.service;
+package com.ssafy.board.service;
 
 import java.sql.SQLException;
 import java.util.List;
-
-import org.springframework.stereotype.Service;
-
-import com.ssafy.model.Board;
+import com.ssafy.board.model.Board;
 
 
 public interface BoardService {
@@ -18,4 +15,7 @@ public interface BoardService {
 	public boolean updateBoard(int no, Board board) throws SQLException;
 	
 	public boolean deleteBoard(int no) throws SQLException;
+	
+	//생성된 글의 pk반환
+	public int writeBoard(Board board, int memberId) throws SQLException;
 }

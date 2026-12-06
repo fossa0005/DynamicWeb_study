@@ -1,4 +1,4 @@
-package com.ssafy.util;
+package com.ssafy.board.util;
 
 import java.sql.Connection;
 import java.sql.DriverManager;
