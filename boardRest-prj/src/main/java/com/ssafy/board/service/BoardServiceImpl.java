@@ -34,8 +34,7 @@ public class BoardServiceImpl implements BoardService {
 	}
 
 	@Override
-	public boolean deleteBoard(int no) throws SQLException {
-		
+	public boolean deleteBoard(int no) throws SQLException {	
 		return dao.delete(no) == 1;
 	}
 
@@ -45,7 +44,4 @@ public class BoardServiceImpl implements BoardService {
 		return dao.insert(board, memberId);
 	}
 	
-	
-	
-
 }

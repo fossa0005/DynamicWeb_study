@@ -10,8 +10,10 @@ import java.util.List;
 
 import org.springframework.stereotype.Component;
 
+
 import com.ssafy.board.util.DBUtil;
 import com.ssafy.board.model.Board;
+
 
 @Component
 public class BoardDao {
@@ -141,6 +143,7 @@ public class BoardDao {
 			pstmt.setString(1, board.getTitle());
 			pstmt.setString(2, board.getContent());
 			pstmt.setInt(3, board.getNo());
+
 			return pstmt.executeUpdate();
 			
 		} finally {
@@ -154,13 +157,16 @@ public class BoardDao {
 		
 		try {
 			String sql = """
-					delete from board
+					delete
+					from board
 					where no = ?
 					""";
 			conn = dbutil.getConnection();
-			pstmt = conn.prepareStatement(sql);
+			pstmt =conn.prepareStatement(sql);
 			pstmt.setInt(1, no);
+			
 			return pstmt.executeUpdate();
+			
 		} finally {
 			dbutil.close(conn, pstmt);
 		}
