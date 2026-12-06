@@ -34,6 +34,7 @@ public class BoardController {
 		return "writeForm";
 	}
 	
+	//session을 따로 꺼내지 않고 패러미터로 받을 수 있음
 	@PostMapping("/write")
 	public String write( @RequestParam("title") String title, 
 						@RequestParam("content") String content,
