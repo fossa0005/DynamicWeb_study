@@ -1,5 +1,8 @@
 package com.ssafy.board.mapper;
 
-public class memberMapper {
+import org.apache.ibatis.annotations.Mapper;
+
+@Mapper
+public interface MemberMapper {
 
 }

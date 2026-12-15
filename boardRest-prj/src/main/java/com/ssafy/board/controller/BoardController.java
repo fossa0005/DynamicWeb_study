@@ -50,13 +50,13 @@ public class BoardController {
 	}
 	
 	//restApi는 자원중심 url로, url 같아도 메서드 다를 수 있음
-	//requsetBody : 요청으로 들어온 json을 자바객체로 받음
+	//requsetBody : 요청으로 들어온 json을 자바객체로 바인딩해 받음
 	@PutMapping("/{no}")
 	public ResponseEntity<Void> update(@PathVariable int no, @RequestBody Board board) throws SQLException {
 		if (! service.updateBoard(no, board)) {
 			return ResponseEntity.internalServerError().build();
 		}
-		return ResponseEntity.noContent().build(); //204no_content: 응답 본문이 없는 성공
+		return ResponseEntity.noContent().build(); //204no_content: 응답 본문이 없는 성공 //본문없을 땐 build()
 	}
 	
 	@DeleteMapping("/{no}")
@@ -65,18 +65,18 @@ public class BoardController {
 			return ResponseEntity.internalServerError().build();
 		}
 		
-		return ResponseEntity.noContent().build();	
+		return ResponseEntity.noContent().build(); 
 	}
 	
 	//session을 따로 꺼내지 않고 패러미터로 받을 수 있음
-	
 	@PostMapping("/")
-	public ResponseEntity<Void> write(@RequestBody Board board, HttpSession session) throws SQLException {
+	public ResponseEntity<Board> write(@RequestBody Board board, HttpSession session) throws SQLException {
 		Member loginMember = (Member) session.getAttribute("loginMember");
 		int generatedKey = service.writeBoard(board, loginMember.getMemberId());
+		//응답에 uri 헤더붙이기
 		//URI: 자원을 식별하는 문자열(넓은의미)
 		URI uri = URI.create("/boards/" + generatedKey);
-		return  ResponseEntity.created(uri).build();
+		return  ResponseEntity.created(uri).body(board);
 	}
 	
 }

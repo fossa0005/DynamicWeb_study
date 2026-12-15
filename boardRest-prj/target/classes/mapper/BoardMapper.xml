@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
 <!-- 매퍼 인터페이스 경로 -->
-<mapper namespace = "com.ssafy.board.mapper.BoardMapper.java" >
+<mapper namespace = "com.ssafy.board.mapper.BoardMapper" >
 <!-- 테이블의 컬럼명, resultType의 필드변수 자동 바인딩 -->
 
 	<select id="select" resultType = "Board"> <!-- xml 반환형은 한 데이터행 기준으로 적으므로 여러행이 반환되어도 List로 적지않음 -->
@@ -9,7 +9,7 @@
 			b.no,
 			b.title,
 			b.content,
-			m.id,
+			m.id as writer,
 			date_format(b.reg_date, "%Y-%m-%d %H:%i:%s") as reg_date,
 			b.view_cnt
 		from board b
@@ -19,8 +19,8 @@
 
 	<!-- 서비스가 패러미터로 넘긴 board 객체에 mybatis가 setNo()로 pk 세팅함 -->
 	<insert id="insert" useGeneratedKeys="true" keyProperty="no">
-		insert into board(title, content, reg_date, writer)
-		values(#{board.title}, #{board.content}, current_timestamp, board.writer)
+		insert into board(title, content, reg_date, member_id)
+		values(#{board.title}, #{board.content}, current_timestamp, ${memberId})
 	</insert>
 
 	

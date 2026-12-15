@@ -4,6 +4,10 @@ public class Member {
 	String id, pw;
 	int memberId;
 	
+	public Member() {
+		
+	}
+	
 	public Member(String id, String pw, int memberId) {
 		super();
 		this.id = id;
