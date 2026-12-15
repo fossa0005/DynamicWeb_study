@@ -1,7 +1,6 @@
 package com.ssafy.board.controller;
 
 import java.net.URI;
-import java.net.URL;
 import java.sql.SQLException;
 import java.util.List;
 
@@ -21,6 +20,7 @@ import com.ssafy.board.service.BoardService;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpSession;
 import com.ssafy.board.model.Board;
+import com.ssafy.board.model.Member;
 
 
 
@@ -75,7 +75,7 @@ public class BoardController {
 		Member loginMember = (Member) session.getAttribute("loginMember");
 		int generatedKey = service.writeBoard(board, loginMember.getMemberId());
 		//URI: 자원을 식별하는 문자열(넓은의미)
-		URI uri = uri.create("/boards/" + generatedKey);
+		URI uri = URI.create("/boards/" + generatedKey);
 		return  ResponseEntity.created(uri).build();
 	}
 	

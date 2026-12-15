@@ -1,9 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
-
-
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
 <!-- 매퍼 인터페이스 경로 -->
 <mapper namespace = "com.ssafy.board.mapper.BoardMapper.java" >
-<!-- 반환된 테이블의 컬럼명과 resultType의 필드변수가 같은이름끼리 자동 맵핑됨 -->
+<!-- 테이블의 컬럼명, resultType의 필드변수 자동 바인딩 -->
 
 	<select id="select" resultType = "Board"> <!-- xml 반환형은 한 데이터행 기준으로 적으므로 여러행이 반환되어도 List로 적지않음 -->
 		select 
@@ -17,8 +16,32 @@
 		left outer join member m on b.member_id = m.member_id
 		where title like concat('%', #{keyword}, '%')
 	</select>
+
+	<!-- 서비스가 패러미터로 넘긴 board 객체에 mybatis가 setNo()로 pk 세팅함 -->
+	<insert id="insert" useGeneratedKeys="true" keyProperty="no">
+		insert into board(title, content, reg_date, writer)
+		values(#{board.title}, #{board.content}, current_timestamp, board.writer)
+	</insert>
+
 	
-	<!-- #{} : 패러미터 변수 이름 -->
+		<!-- #{} : 패러미터 Board 객체의 필드변수 -->
+	<update id="update">
+		update board
+		set 
+			title = #{board.title},
+			content = #{board.content}
+		where no = #{board.no}
+	</update>
+
+	
+	<!-- #{} : 패러미터 변수 -->
+	<!-- 리턴타입 안적으면) 인터페이스 반환타입이 int: 수정된 행수반환 / boolean: 수정된 행수가 1개 이상인지 반환-->
+	<delete id="delecte">
+		delete from board
+		where no = #{no}
+	</delete>
+	
+
 	<select id="findByNo" resultType="Board">
 		select 
 			b.no,
@@ -36,20 +59,8 @@
 		update board
 		set view_cnt = view_cnt + 1
 		where no = #{no}
-	
 	</update> 
 	
-	<!-- #{} : 패러미터 Board 객체의 멤버변수 -->
-	<update id="update">
-		update board
-		set 
-			title = #{board.title},
-			content = #{board.content}
-		where no = #{board.no}
-	</update>
-	
-	
-
 </mapper>
 
 

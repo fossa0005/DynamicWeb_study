@@ -26,6 +26,13 @@ public class BoardServiceImpl implements BoardService {
 		dao.increaseViewCnt(no);
 		return dao.findByNo(no);
 	}
+	\
+	//생성된 글의 pk반환
+	@Override
+	public int writeBoard( Board board, int memberId) throws SQLException {
+		dao.insert(board, memberId); //패러미터로 넘긴 board 객체에 mybatis가 setNo()로 pk 세팅해서 반환
+		return board.getNo();
+	}
 
 	@Override
 	public boolean updateBoard(int no, Board board) throws SQLException {
@@ -38,10 +45,6 @@ public class BoardServiceImpl implements BoardService {
 		return dao.delete(no) == 1;
 	}
 
-	@Override
-	public int writeBoard( Board board, int memberId) throws SQLException {
-		
-		return dao.insert(board, memberId);
-	}
+	
 	
 }
